@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 45 30% 98%;
+    --foreground: 270 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 270 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 30% 15%;
+
+    --primary: 270 70% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 175 70% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --coral: 15 90% 65%;
+    --coral-foreground: 0 0% 100%;
+
+    --yellow: 45 95% 60%;
+    --yellow-foreground: 45 50% 15%;
+
+    --teal: 175 70% 45%;
+    --teal-foreground: 0 0% 100%;
+
+    --violet: 270 70% 60%;
+    --violet-foreground: 0 0% 100%;
+
+    --muted: 270 20% 94%;
+    --muted-foreground: 270 15% 45%;
+
+    --accent: 15 90% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 270 20% 90%;
+    --input: 270 20% 90%;
+    --ring: 270 70% 60%;
+
+    --radius: 1rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(270 70% 60%), hsl(15 90% 65%));
+    --gradient-secondary: linear-gradient(135deg, hsl(175 70% 45%), hsl(270 70% 60%));
+    --gradient-warm: linear-gradient(135deg, hsl(15 90% 65%), hsl(45 95% 60%));
+    --gradient-cool: linear-gradient(135deg, hsl(270 70% 60%), hsl(175 70% 45%));
+    --gradient-rainbow: linear-gradient(90deg, hsl(270 70% 60%), hsl(15 90% 65%), hsl(45 95% 60%), hsl(175 70% 45%));
+
+    --glass-bg: hsla(0, 0%, 100%, 0.7);
+    --glass-border: hsla(270, 70%, 60%, 0.2);
+
+    --shadow-playful: 0 10px 40px -10px hsla(270, 70%, 60%, 0.3);
+    --shadow-float: 0 20px 60px -15px hsla(270, 70%, 60%, 0.25);
+    --shadow-card: 0 4px 20px -5px hsla(270, 30%, 50%, 0.15);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 270 30% 8%;
+    --foreground: 45 30% 95%;
+    --card: 270 30% 12%;
+    --card-foreground: 45 30% 95%;
+    --popover: 270 30% 12%;
+    --popover-foreground: 45 30% 95%;
+    --primary: 270 70% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 175 70% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 270 20% 20%;
+    --muted-foreground: 270 15% 65%;
+    --accent: 15 90% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 270 20% 25%;
+    --input: 270 20% 25%;
+    --ring: 270 70% 65%;
+    --glass-bg: hsla(270, 30%, 12%, 0.8);
+    --glass-border: hsla(270, 70%, 60%, 0.3);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-nunito;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .gradient-cool {
+    background: var(--gradient-cool);
+  }
+
+  .gradient-rainbow {
+    background: var(--gradient-rainbow);
+  }
+
+  .shadow-playful {
+    box-shadow: var(--shadow-playful);
+  }
+
+  .shadow-float {
+    box-shadow: var(--shadow-float);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-rainbow {
+    background: var(--gradient-rainbow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
